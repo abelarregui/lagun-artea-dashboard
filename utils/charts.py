@@ -5,8 +5,8 @@ from utils.styles import (
     YELLOW, GRAY, GRID, TEXT, WHITE,
 )
 
-# Plotly config — no toolbar
-CFG = {"displayModeBar": False}
+# Plotly config — no toolbar, no scroll/pinch zoom (prevents accidental zoom on mobile scroll)
+CFG = {"displayModeBar": False, "scrollZoom": False}
 
 
 # ── Layout / axis helpers ──────────────────────────────────────────────────
@@ -18,6 +18,7 @@ def base_layout(**kw) -> dict:
         font=dict(family="Arial, Helvetica, sans-serif", color=TEXT, size=12),
         margin=dict(l=8, r=8, t=10, b=8),
         hoverlabel=dict(bgcolor=WHITE, bordercolor=GRID, font_size=12),
+        dragmode=False,  # disables drag-to-zoom; hover tooltips still work
     )
     d.update(kw)
     return d

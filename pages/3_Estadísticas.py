@@ -19,7 +19,11 @@ if "df_jugadores" not in st.session_state:
 df_j = st.session_state["df_jugadores"]
 
 # ── Header ─────────────────────────────────────────────────────────────────
-hero("Rankings Históricos", "Mejores jugadores del club")
+col_hero, col_logo = st.columns([5, 1], gap="small")
+with col_hero:
+    hero("Rankings Históricos", "Mejores jugadores del club · 1981 – actualidad")
+with col_logo:
+    st.image("assets/logo1.jpeg", width="stretch")
 
 # ── Helper ─────────────────────────────────────────────────────────────────
 def _short(name: str) -> str:
@@ -102,7 +106,7 @@ with tab1:
         st.plotly_chart(
             hbar(plot_g, y_col="nombre_corto", x_col=sort_col_g,
                  colors=colors_g, height=420, x_title=x_title_g),
-            use_container_width=True, config=CFG,
+            width="stretch", config=CFG,
         )
         st.markdown('</div>', unsafe_allow_html=True)
 
@@ -169,7 +173,7 @@ with tab2:
         st.plotly_chart(
             hbar(plot_t, y_col="nombre_corto", x_col="temporadas",
                  colors=colors_t, height=420, x_title="Temporadas"),
-            use_container_width=True, config=CFG,
+            width="stretch", config=CFG,
         )
         st.markdown('</div>', unsafe_allow_html=True)
 
@@ -254,12 +258,12 @@ with tab3:
             )
             st.plotly_chart(
                 cards_hbar(plot_c_chart, height=420),
-                use_container_width=True, config=CFG,
+                width="stretch", config=CFG,
             )
         else:
             st.plotly_chart(
                 cards_hbar(plot_c, height=420),
-                use_container_width=True, config=CFG,
+                width="stretch", config=CFG,
             )
         st.markdown('</div>', unsafe_allow_html=True)
 
@@ -359,8 +363,8 @@ with tab4:
     st.markdown('<div class="card">', unsafe_allow_html=True)
     st.plotly_chart(
         timeline_plot(df_tray, sort_by=sort_key, height=chart_height),
-        use_container_width=True,
-        config={**CFG, "scrollZoom": True},
+        width="stretch",
+        config=CFG,
     )
     st.markdown('</div>', unsafe_allow_html=True)
 
@@ -423,8 +427,8 @@ with tab5:
     st.markdown('<div class="card">', unsafe_allow_html=True)
     st.plotly_chart(
         goals_timeline(gdf, sort_by=gsort_key, height=gchart_height),
-        use_container_width=True,
-        config={**CFG, "scrollZoom": True},
+        width="stretch",
+        config=CFG,
     )
     st.markdown('</div>', unsafe_allow_html=True)
 

@@ -20,7 +20,11 @@ df_j = st.session_state["df_jugadores"]
 df_t = st.session_state["df_temporadas"]
 
 # ── Header ─────────────────────────────────────────────────────────────────
-hero("Jugadores", "Búsqueda y ficha individual")
+col_hero, col_logo = st.columns([5, 1], gap="small")
+with col_hero:
+    hero("Jugadores", "Búsqueda y ficha individual · 1981 – actualidad")
+with col_logo:
+    st.image("assets/logo1.jpeg", width="stretch")
 
 # ── Selector de jugador ─────────────────────────────────────────────────────
 jugadores_sorted = ["— Selecciona un jugador —"] + sorted(
@@ -144,7 +148,7 @@ with tab_evol:
         else:
             st.plotly_chart(
                 goals_bar(goals_by_s, height=280),
-                use_container_width=True, config=CFG,
+                width="stretch", config=CFG,
             )
         st.markdown('</div>', unsafe_allow_html=True)
 
@@ -160,7 +164,7 @@ with tab_evol:
         else:
             st.plotly_chart(
                 cards_bar(cards_by_s, height=280),
-                use_container_width=True, config=CFG,
+                width="stretch", config=CFG,
             )
         st.markdown('</div>', unsafe_allow_html=True)
 
@@ -178,7 +182,7 @@ with tab_evol:
     from utils.charts import liga_line
     st.plotly_chart(
         liga_line(liga_en_temp, height=240),
-        use_container_width=True, config=CFG,
+        width="stretch", config=CFG,
     )
     st.markdown(
         f'<p style="font-size:0.72rem;color:{GRAY};margin-top:-6px;">'
@@ -203,7 +207,7 @@ with tab_temp:
         .rename(columns={"posicion_liga": "pos_liga", "campeon_liga": "campeon"}),
         on="temporada", how="left",
     )
-    tabla["pos_liga"] = tabla["pos_liga"].apply(lambda x: int(x) if x == x else "—")
+    tabla["pos_liga"] = tabla["pos_liga"].apply(lambda x: str(int(x)) if x == x else "—")
     tabla["campeon"] = tabla["campeon"].apply(
         lambda v: "🏆" if str(v).upper() == "LAGUN ARTEA" else ""
     )
@@ -216,14 +220,14 @@ with tab_temp:
 
     def _int_or_dash(v):
         try:
-            return int(v) if v == v else "—"
+            return str(int(v)) if v == v else "—"
         except (TypeError, ValueError):
             return "—"
 
     for col in ["Goles Liga", "Goles Copa", "Total Goles", "Amarillas", "Rojas", "Total Tarjetas"]:
         tabla[col] = tabla[col].apply(_int_or_dash)
 
-    st.dataframe(tabla, hide_index=True, use_container_width=True, height=360)
+    st.dataframe(tabla, hide_index=True, width="stretch", height=360)
     st.markdown('</div>', unsafe_allow_html=True)
 
 footer()

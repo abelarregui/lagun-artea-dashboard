@@ -201,6 +201,7 @@ button[data-baseweb="tab"][aria-selected="true"] {{
 
 def inject_css() -> None:
     st.markdown(_CSS, unsafe_allow_html=True)
+    st.logo("assets/logo1.jpeg")
 
 
 def footer() -> None:

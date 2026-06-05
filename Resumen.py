@@ -16,7 +16,11 @@ st.session_state["df_jugadores"] = df_j
 st.session_state["df_temporadas"] = df_t
 
 # ── Header ─────────────────────────────────────────────────────────────────
-hero("LAGUN ARTEA", "Liga Cidacos · Análisis Histórico")
+col_hero, col_logo = st.columns([5, 1], gap="small")
+with col_hero:
+    hero("LAGUN ARTEA", "Liga Cidacos · Análisis Histórico · 1981 – actualidad")
+with col_logo:
+    st.image("assets/logo1.jpeg", width="stretch")
 
 # ── KPIs ───────────────────────────────────────────────────────────────────
 df_cidacos = df_t[df_t["torneo"] == "CIDACOS"]
@@ -83,13 +87,13 @@ with tab_goles:
         st.markdown('<div class="card">', unsafe_allow_html=True)
         st.markdown('<span class="section-label">Goles por temporada</span>', unsafe_allow_html=True)
         st.plotly_chart(goals_bar(goals_season, height=260),
-                        use_container_width=True, config=CFG)
+                        width="stretch", config=CFG)
         st.markdown('</div>', unsafe_allow_html=True)
 
         st.markdown('<div class="card">', unsafe_allow_html=True)
         st.markdown('<span class="section-label">Disciplina por temporada</span>', unsafe_allow_html=True)
         st.plotly_chart(cards_bar(cards_season, height=230),
-                        use_container_width=True, config=CFG)
+                        width="stretch", config=CFG)
         st.markdown('</div>', unsafe_allow_html=True)
 
     with col_b:
@@ -101,7 +105,7 @@ with tab_goles:
         st.plotly_chart(
             hbar(top10, y_col="nombre_corto", x_col="total_goles",
                  colors=colors, height=510, x_title="Goles"),
-            use_container_width=True, config=CFG,
+            width="stretch", config=CFG,
         )
         st.markdown('</div>', unsafe_allow_html=True)
 
@@ -121,7 +125,7 @@ with tab_historia:
         st.markdown('<span class="section-label">Clasificación en Liga Cidacos</span>',
                     unsafe_allow_html=True)
         st.plotly_chart(liga_line(liga_data, height=360),
-                        use_container_width=True, config=CFG)
+                        width="stretch", config=CFG)
         st.markdown(
             f'<p style="font-size:0.72rem;color:{GRAY};margin-top:-6px;">'
             f'La estrella indica temporadas campeonas. Eje Y invertido: posición 1 es la mejor.</p>',

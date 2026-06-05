@@ -20,7 +20,11 @@ df_j = st.session_state["df_jugadores"]
 df_t = st.session_state["df_temporadas"]
 
 # ── Header ─────────────────────────────────────────────────────────────────
-hero("Competición", "Historial por torneo y temporada")
+col_hero, col_logo = st.columns([5, 1], gap="small")
+with col_hero:
+    hero("Competición", "Historial por torneo y temporada · 1981 – actualidad")
+with col_logo:
+    st.image("assets/logo1.jpeg", width="stretch")
 
 # ── Filtros ────────────────────────────────────────────────────────────────
 torneos_disp = sorted(df_t["torneo"].dropna().unique())
@@ -100,7 +104,7 @@ with tab_liga:
         st.markdown('<div class="card">', unsafe_allow_html=True)
         st.markdown('<span class="section-label">Posición en Liga</span>', unsafe_allow_html=True)
         st.plotly_chart(liga_line(liga_data, height=340),
-                        use_container_width=True, config=CFG)
+                        width="stretch", config=CFG)
         st.markdown(
             f'<p style="font-size:0.72rem;color:{GRAY};margin-top:-6px;">'
             f'Eje Y invertido — posición 1 es la mejor. La estrella marca temporadas campeonas.</p>',
@@ -147,7 +151,7 @@ with tab_liga:
                 y=dict(title="Posición", autorange="reversed",
                        range=[max_cop + 0.5, 0.5], dtick=1),
             )
-            st.plotly_chart(fig_cop, use_container_width=True, config=CFG)
+            st.plotly_chart(fig_cop, width="stretch", config=CFG)
         st.markdown('</div>', unsafe_allow_html=True)
 
 # ── Tab 2: Goles + Tarjetas ───────────────────────────────────────────────
@@ -166,14 +170,14 @@ with tab_goles:
         st.markdown('<div class="card">', unsafe_allow_html=True)
         st.markdown('<span class="section-label">Goles por temporada</span>', unsafe_allow_html=True)
         st.plotly_chart(goals_bar(goals_by_s, height=300),
-                        use_container_width=True, config=CFG)
+                        width="stretch", config=CFG)
         st.markdown('</div>', unsafe_allow_html=True)
 
     with col_d:
         st.markdown('<div class="card">', unsafe_allow_html=True)
         st.markdown('<span class="section-label">Tarjetas por temporada</span>', unsafe_allow_html=True)
         st.plotly_chart(cards_bar(cards_by_s, height=300),
-                        use_container_width=True, config=CFG)
+                        width="stretch", config=CFG)
         st.markdown('</div>', unsafe_allow_html=True)
 
 # ── Tab 3: Palmarés ───────────────────────────────────────────────────────
@@ -236,10 +240,10 @@ with tab_tabla:
         "Pos. Copa", "Campeón Copa",
     ]
     tabla["Pos. Liga"] = tabla["Pos. Liga"].apply(
-        lambda x: int(x) if x == x else "—"
+        lambda x: str(int(x)) if x == x else "—"
     )
     tabla["Pos. Copa"] = tabla["Pos. Copa"].apply(
-        lambda x: int(x) if x == x else "—"
+        lambda x: str(int(x)) if x == x else "—"
     )
     # Mark Lagun Artea wins visually
     def _mark(val, campo):
@@ -255,7 +259,7 @@ with tab_tabla:
     st.dataframe(
         tabla,
         hide_index=True,
-        use_container_width=True,
+        width="stretch",
         height=420,
     )
     st.markdown('</div>', unsafe_allow_html=True)
