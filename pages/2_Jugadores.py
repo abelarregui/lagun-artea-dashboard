@@ -28,7 +28,11 @@ with col_logo:
 
 # ── Selector de jugador ─────────────────────────────────────────────────────
 jugadores_sorted = ["— Selecciona un jugador —"] + sorted(
-    df_j["nombre_completo"].dropna().unique().tolist()
+    df_j["nombre_completo"]
+    .dropna()
+    .loc[lambda s: s.str.strip() != ""]
+    .unique()
+    .tolist()
 )
 
 st.markdown('<div class="card">', unsafe_allow_html=True)
