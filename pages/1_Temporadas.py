@@ -24,7 +24,7 @@ col_hero, col_logo = st.columns([5, 1], gap="small")
 with col_hero:
     hero("Competición", "Historial por torneo y temporada · 1981 – actualidad")
 with col_logo:
-    st.image("assets/logo1.jpeg", width="stretch")
+    st.image("assets/logo2.jpeg", width="stretch")
 
 # ── Filtros ────────────────────────────────────────────────────────────────
 torneos_disp = sorted(df_t["torneo"].dropna().unique())

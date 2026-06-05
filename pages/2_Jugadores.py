@@ -24,7 +24,7 @@ col_hero, col_logo = st.columns([5, 1], gap="small")
 with col_hero:
     hero("Jugadores", "Búsqueda y ficha individual · 1981 – actualidad")
 with col_logo:
-    st.image("assets/logo1.jpeg", width="stretch")
+    st.image("assets/logo2.jpeg", width="stretch")
 
 # ── Selector de jugador ─────────────────────────────────────────────────────
 jugadores_sorted = ["— Selecciona un jugador —"] + sorted(
